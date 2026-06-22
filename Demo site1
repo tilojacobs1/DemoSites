@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<!-- ============================================================
+     OAK & RAZOR — Barbershop & Grooming Co.
+     Single-file website (no build step — just open index.html).
+
+     Built from 5 components, one per section, in order:
+       1. HERO         — interactive image accordion
+       2. SERVICES     — overlapping-image service cards
+       3. ABOUT        — tabbed feature section
+       4. BARBERS      — infinite auto-scrolling team strip
+       5. TESTIMONIALS — draggable shuffle cards
+
+     ✏️  EDIT YOUR DETAILS: search this file for the word  EDIT
+         (shop name, address, phone, hours, prices, photos, links).
+     ============================================================ -->
+
+<title>Oak &amp; Razor — Barbershop &amp; Grooming Co.</title>
+<meta name="description" content="Oak & Razor is a neighbourhood barbershop offering classic haircuts, skin fades, beard sculpting and traditional hot-towel shaves. Book your chair online." />
+
+<!-- Open Graph / social preview -->
+<meta property="og:title" content="Oak & Razor Barbershop" />
+<meta property="og:description" content="Sharp cuts, honest prices, good company. Book your chair online." />
+<meta property="og:type" content="website" />
+
+<!-- Inline SVG favicon (scissors) -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2315110d'/%3E%3Cg fill='none' stroke='%23cda155' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='9' cy='22' r='4'/%3E%3Ccircle cx='9' cy='10' r='4'/%3E%3Cpath d='M12 13l13 9M12 19l13-9'/%3E%3C/g%3E%3C/svg%3E" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500;1,9..144,600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<style>
+/* ============================================================
+   1. TOKENS
+   ============================================================ */
+:root{
+  /* base palette */
+  --ink:        #15110d;   /* warm near-black            */
+  --ink-2:      #1e1813;   /* raised surface             */
+  --ink-3:      #271f18;   /* card / hover surface       */
+  --cream:      #f3e9d8;   /* light text on dark         */
+  --cream-dim:  #c2b4a0;
+  --cream-faint:#8c7f6f;
+  --paper:      #f6f0e6;   /* light section background   */
+  --paper-2:    #ffffff;
+  --paper-3:    #efe6d6;
+  --ink-text:   #1c160f;   /* dark text on light         */
+  --ink-muted:  #6f6456;
+  --brass:      #cda155;   /* accent on dark             */
+  --brass-lt:   #e6c277;
+  --brass-deep: #9c6a26;   /* accent on light            */
+  --oxblood:    #9b3a30;
+
+  --font-display: "Bebas Neue", "Arial Narrow", sans-serif;
+  --font-serif:   "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body:    "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --header-h: 74px;
+  --wrap: 1180px;
+  --r: 6px;
+  --ease: cubic-bezier(.2,.7,.2,1);
+}
+
+/* ============================================================
+   2. RESET / BASE
+   ============================================================ */
+*,*::before,*::after{ box-sizing:border-box; }
+*{ margin:0; }
+html{ scroll-behavior:smooth; scroll-padding-top:calc(var(--header-h) + 14px); -webkit-text-size-adjust:100%; }
+body{
+  font-family:var(--font-body);
+  background:var(--ink);
+  color:var(--cream);
+  line-height:1.6;
+  letter-spacing:.005em;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img{ display:block; max-width:100%; }
+a{ color:inherit; text-decoration:none; }
+button{ font:inherit; color:inherit; cursor:pointer; border:0; background:none; }
+ul,ol{ list-style:none; padding:0; }
+::selection{ background:var(--brass); color:var(--ink); }
+
+/* film grain */
+body::after{
+  content:""; position:fixed; inset:0; z-index:9000; pointer-events:none;
+  opacity:.04; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ============================================================
+   3. SEMANTIC THEME CONTEXTS (per-section)
+   ============================================================ */
+.section{ padding:clamp(64px,9vw,128px) 0; position:relative; }
+.dark{
+  --bg:var(--ink); --surface:var(--ink-2); --surface-2:var(--ink-3);
+  --text:var(--cream); --muted:var(--cream-dim); --faint:var(--cream-faint);
+  --line:rgba(243,233,216,.13); --accent:var(--brass); --accent-2:var(--brass-lt);
+  --btn-fg:#1a1209;
+  background:var(--bg); color:var(--text);
+}
+.light{
+  --bg:var(--paper); --surface:var(--paper-2); --surface-2:var(--paper-3);
+  --text:var(--ink-text); --muted:var(--ink-muted); --faint:#9c917f;
+  --line:rgba(28,22,15,.12); --accent:var(--brass-deep); --accent-2:#b9842f;
+  --btn-fg:#fff;
+  background:var(--bg); color:var(--text);
+}
+
+/* Soft seams — melt the two dark/light boundaries (hero→services, about→barbers).
+   Eased (smoothstep) gradients taper into the end colour so the fade resolves
+   gently instead of ending on a hard edge. Extra top padding gives the longer
+   fade room and keeps each heading clear of the gradient. */
+#services, #barbers{ isolation:isolate; padding-top:clamp(116px,16vw,210px); }
+#services::before, #barbers::before{
+  content:""; position:absolute; left:0; right:0; top:0;
+  height:clamp(110px,15vw,200px); z-index:0; pointer-events:none;
+}
+#services::before{
+  background:linear-gradient(180deg,
+    var(--ink) 0%,
+    color-mix(in oklab, var(--paper) 4%,  var(--ink)) 10%,
+    color-mix(in oklab, var(--paper) 15%, var(--ink)) 20%,
+    color-mix(in oklab, var(--paper) 31%, var(--ink)) 30%,
+    color-mix(in oklab, var(--paper) 50%, var(--ink)) 41%,
+    color-mix(in oklab, var(--paper) 69%, var(--ink)) 51%,
+    color-mix(in oklab, var(--paper) 85%, var(--ink)) 61%,
+    color-mix(in oklab, var(--paper) 96%, var(--ink)) 72%,
+    var(--paper) 82%);
+}
+#barbers::before{
+  background:linear-gradient(180deg,
+    var(--paper-3) 0%,
+    color-mix(in oklab, var(--ink) 4%,  var(--paper-3)) 10%,
+    color-mix(in oklab, var(--ink) 15%, var(--paper-3)) 20%,
+    color-mix(in oklab, var(--ink) 31%, var(--paper-3)) 30%,
+    color-mix(in oklab, var(--ink) 50%, var(--paper-3)) 41%,
+    color-mix(in oklab, var(--ink) 69%, var(--paper-3)) 51%,
+    color-mix(in oklab, var(--ink) 85%, var(--paper-3)) 61%,
+    color-mix(in oklab, var(--ink) 96%, var(--paper-3)) 72%,
+    var(--ink) 82%);
+}
+#services > .wrap{ position:relative; z-index:1; }
+#barbers > .wrap, #barbers > .slider{ position:relative; z-index:1; }
+
+/* ============================================================
+   4. LAYOUT HELPERS
+   ============================================================ */
+.wrap{ width:min(var(--wrap), 100% - 44px); margin-inline:auto; }
+
+.eyebrow{
+  display:inline-flex; align-items:center; gap:.7em;
+  font-size:.72rem; font-weight:600; letter-spacing:.28em; text-transform:uppercase;
+  color:var(--accent);
+}
+.eyebrow::before{ content:""; width:30px; height:2px; background:linear-gradient(90deg,var(--accent),transparent); }
+.eyebrow.center::after{ content:""; width:30px; height:2px; background:linear-gradient(270deg,var(--accent),transparent); }
+
+.h-section{
+  font-family:var(--font-display); font-weight:400; line-height:.92;
+  letter-spacing:.01em; text-transform:uppercase;
+  font-size:clamp(2.5rem,6vw,4.6rem);
+}
+.ital{ font-family:var(--font-serif); font-style:italic; font-weight:500; text-transform:none; letter-spacing:-.01em; color:var(--accent); }
+.lead{ color:var(--muted); font-size:clamp(1rem,1.3vw,1.15rem); max-width:56ch; }
+
+.sec-head{ margin-bottom:clamp(2.4rem,5vw,3.8rem); }
+.sec-head.center{ text-align:center; display:flex; flex-direction:column; align-items:center; gap:.9rem; }
+.sec-head.center .eyebrow{ justify-content:center; }
+.sec-head .h-section{ margin-top:.2rem; }
+
+/* buttons */
+.btn{
+  display:inline-flex; align-items:center; gap:.55em;
+  padding:.85em 1.5em; border-radius:var(--r);
+  background:var(--accent); color:var(--btn-fg);
+  font-weight:700; letter-spacing:.02em; font-size:.92rem;
+  border:1px solid transparent; position:relative; isolation:isolate; overflow:hidden;
+  transition:transform .25s var(--ease), box-shadow .25s var(--ease);
+}
+.btn svg{ width:1.05em; height:1.05em; }
+.btn::before{ content:""; position:absolute; inset:0; z-index:-1; background:var(--accent-2); transform:translateY(101%); transition:transform .32s var(--ease); }
+.btn:hover{ transform:translateY(-2px); box-shadow:0 12px 26px -12px rgba(157,106,38,.7); }
+.btn:hover::before{ transform:translateY(0); }
+.btn.ghost{ background:transparent; color:var(--text); border-color:var(--line); }
+.btn.ghost::before{ background:color-mix(in srgb, var(--accent) 14%, transparent); }
+.btn.ghost:hover{ box-shadow:none; border-color:var(--accent); }
+
+/* barber pole accent */
+.pole{
+  width:12px; border-radius:20px; flex:none;
+  background:repeating-linear-gradient(48deg, var(--oxblood) 0 8px, #f3ece0 8px 16px, #2d5a93 16px 24px, #f3ece0 24px 32px);
+  background-size:100% 45px; box-shadow:inset 0 0 0 2px rgba(0,0,0,.3);
+  animation:poleSpin 1.4s linear infinite;
+}
+@keyframes poleSpin{ to{ background-position:0 -45px; } }
+
+/* ============================================================
+   5. ANNOUNCEMENT BAR + HEADER
+   ============================================================ */
+.topbar{
+  background:var(--ink-2); border-bottom:1px solid rgba(243,233,216,.06);
+  font-size:.72rem; letter-spacing:.13em; text-transform:uppercase; color:var(--cream-dim);
+}
+.topbar .wrap{ display:flex; align-items:center; justify-content:center; gap:1.2em; min-height:38px; text-align:center; }
+.topbar strong{ color:var(--brass); font-weight:600; }
+.topbar .dot{ width:4px; height:4px; border-radius:50%; background:var(--cream-faint); flex:none; }
+.topbar .tb-hide{ display:none; }
+@media(min-width:760px){ .topbar .tb-hide{ display:inline; } }
+
+.header{
+  position:sticky; top:0; z-index:1000; height:var(--header-h);
+  display:flex; align-items:center;
+  background:rgba(21,17,13,.72); backdrop-filter:blur(12px) saturate(140%);
+  -webkit-backdrop-filter:blur(12px) saturate(140%);
+  border-bottom:1px solid transparent; transition:background .3s, border-color .3s, height .3s;
+}
+.header.scrolled{ height:62px; background:rgba(21,17,13,.94); border-bottom-color:rgba(243,233,216,.12); }
+.header .wrap{ display:flex; align-items:center; justify-content:space-between; gap:1.4rem; }
+
+.brand{ display:flex; align-items:center; gap:.7rem; }
+.brand-mark{ width:38px; height:38px; border:1.5px solid var(--brass); border-radius:50%; display:grid; place-items:center; color:var(--brass); flex:none; }
+.brand-mark svg{ width:21px; height:21px; }
+.brand-name{ font-family:var(--font-display); font-size:1.5rem; line-height:.9; letter-spacing:.05em; color:var(--cream); }
+.brand-name small{ display:block; font-family:var(--font-body); font-size:.52rem; letter-spacing:.4em; color:var(--brass); margin-top:2px; }
+
+.nav{ display:none; align-items:center; gap:.3rem; }
+.nav a{ position:relative; padding:.5rem .8rem; font-size:.86rem; font-weight:500; color:var(--cream-dim); letter-spacing:.02em; transition:color .2s; }
+.nav a::after{ content:""; position:absolute; left:.8rem; right:.8rem; bottom:.36rem; height:1.5px; background:var(--brass); transform:scaleX(0); transform-origin:left; transition:transform .28s var(--ease); }
+.nav a:hover, .nav a.active{ color:var(--cream); }
+.nav a:hover::after, .nav a.active::after{ transform:scaleX(1); }
+
+.header-cta{ display:none; }
+.burger{ display:inline-flex; flex-direction:column; gap:5px; padding:10px; margin-right:-10px; }
+.burger span{ width:24px; height:2px; background:var(--cream); border-radius:2px; transition:.3s var(--ease); }
+.burger.open span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+.burger.open span:nth-child(2){ opacity:0; }
+.burger.open span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+@media(min-width:940px){ .nav{ display:flex; } .header-cta{ display:inline-flex; } .burger{ display:none; } }
+
+.drawer{
+  position:fixed; inset:0 0 0 auto; width:min(86vw,340px); z-index:1200;
+  background:var(--ink-2); border-left:1px solid rgba(243,233,216,.13);
+  transform:translateX(100%); transition:transform .4s var(--ease);
+  padding:calc(var(--header-h) + 18px) 30px 40px; display:flex; flex-direction:column; gap:.3rem;
+}
+.drawer.open{ transform:translateX(0); }
+.drawer a{ font-family:var(--font-display); font-size:1.6rem; letter-spacing:.03em; padding:.5rem 0; border-bottom:1px solid rgba(243,233,216,.06); color:var(--cream); }
+.drawer a:hover{ color:var(--brass); }
+.drawer .btn{ margin-top:1.3rem; justify-content:center; --accent:var(--brass); --accent-2:var(--brass-lt); --btn-fg:#1a1209; }
+.scrim{ position:fixed; inset:0; z-index:1100; background:rgba(0,0,0,.6); opacity:0; visibility:hidden; transition:.4s; }
+.scrim.open{ opacity:1; visibility:visible; }
+@media(min-width:940px){ .drawer,.scrim{ display:none; } }
+
+/* ============================================================
+   6. HERO  (component 1 — interactive image accordion)
+   ============================================================ */
+.hero{ overflow:hidden; }
+.hero::before{
+  content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(60% 50% at 80% 0%, rgba(205,161,85,.16), transparent 60%),
+    radial-gradient(50% 45% at 0% 12%, rgba(155,58,48,.12), transparent 60%);
+}
+.hero-grid{ position:relative; z-index:1; display:grid; gap:clamp(34px,5vw,56px); grid-template-columns:1fr; align-items:center; }
+.hero-copy, .hero-acc-wrap{ min-width:0; }   /* let the accordion scroll inside its column instead of widening the page */
+@media(min-width:980px){ .hero-grid{ grid-template-columns:1fr 1.05fr; } }
+
+.hero h1{ font-family:var(--font-display); font-weight:400; text-transform:uppercase; font-size:clamp(3.2rem,8vw,6rem); line-height:.9; letter-spacing:.01em; margin:1.3rem 0 1.4rem; }
+.hero h1 .ital{ font-size:.92em; }
+.hero .lead{ margin-bottom:2rem; }
+.hero-cta{ display:flex; flex-wrap:wrap; gap:.85rem; align-items:center; }
+.hero-stats{ display:flex; gap:clamp(1.4rem,4vw,2.8rem); margin-top:2.6rem; flex-wrap:wrap; }
+.stat .n{ font-family:var(--font-display); font-size:clamp(2rem,3.6vw,2.8rem); color:var(--cream); line-height:1; }
+.stat .n .unit{ color:var(--brass); }
+.stat .l{ font-size:.7rem; letter-spacing:.16em; text-transform:uppercase; color:var(--cream-faint); margin-top:.35rem; }
+
+/* the accordion */
+.acc{ display:flex; flex-direction:row; align-items:center; gap:12px; overflow-x:auto; padding:6px; scrollbar-width:none; }
+.acc::-webkit-scrollbar{ display:none; }
+.acc-item{
+  position:relative; height:clamp(360px,52vw,440px); width:60px; flex:none;
+  border-radius:16px; overflow:hidden; cursor:pointer;
+  transition:width .6s var(--ease); box-shadow:0 24px 50px -28px rgba(0,0,0,.8);
+}
+.acc-item.active{ width:min(330px, 64vw); }
+.acc-item img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:grayscale(.2) contrast(1.04); }
+.acc-item::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,.15), rgba(0,0,0,.55)); }
+.acc-cap{
+  position:absolute; left:50%; bottom:86px; z-index:2; white-space:nowrap;
+  transform:translateX(-50%) rotate(90deg); transform-origin:center;
+  color:#fff; font-weight:600; font-size:1.05rem; letter-spacing:.04em;
+  text-shadow:0 2px 12px rgba(0,0,0,.6); transition:all .4s var(--ease);
+}
+.acc-item.active .acc-cap{ bottom:20px; transform:translateX(-50%) rotate(0deg); }
+
+/* ============================================================
+   7. SERVICES  (component 2 — overlapping-image cards)
+   ============================================================ */
+.svc-grid{ display:grid; grid-template-columns:1fr; gap:clamp(1.2rem,2.4vw,2rem); }
+@media(min-width:680px){ .svc-grid{ grid-template-columns:1fr 1fr; } }
+.svc-card{
+  background:var(--surface); border:1px solid var(--line); border-radius:26px;
+  padding:1.6rem; height:330px; display:flex; flex-direction:column;
+  transition:transform .35s var(--ease), background .3s, border-color .3s, box-shadow .35s;
+}
+.svc-card:hover{ transform:translateY(-5px); background:var(--surface-2); border-color:color-mix(in srgb,var(--accent) 40%, var(--line)); box-shadow:0 26px 50px -30px rgba(0,0,0,.5); }
+.svc-imgs{ position:relative; flex:1; display:flex; align-items:center; justify-content:center; margin-bottom:1rem; }
+.svc-imgs img{ position:absolute; width:42%; max-width:180px; aspect-ratio:4/5; object-fit:cover; border-radius:12px; box-shadow:0 10px 24px -10px rgba(0,0,0,.5); transition:transform .4s var(--ease); }
+.svc-imgs .back{ transform:rotate(-7deg) translateX(-18%); }
+.svc-imgs .front{ transform:rotate(5deg) translateX(18%); }
+.svc-card:hover .svc-imgs .back{ transform:rotate(-11deg) translateX(-26%) scale(1.05); }
+.svc-card:hover .svc-imgs .front{ transform:rotate(8deg) translateX(26%) scale(1.05); }
+.svc-card h3{ font-family:var(--font-display); font-size:1.6rem; letter-spacing:.03em; color:var(--text); display:flex; align-items:baseline; justify-content:space-between; gap:1rem; }
+.svc-card h3 .from{ font-family:var(--font-serif); font-style:italic; font-size:1rem; color:var(--accent); letter-spacing:0; }
+
+/* ============================================================
+   8. ABOUT  (component 3 — tabbed feature)
+   ============================================================ */
+.tabs-list{ display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.6rem; }
+@media(min-width:640px){ .tabs-list{ gap:1.6rem; } }
+.tab-trigger{
+  display:inline-flex; align-items:center; gap:.55rem; padding:.75rem 1.1rem; border-radius:12px;
+  font-size:.92rem; font-weight:600; color:var(--muted); transition:.25s var(--ease);
+}
+.tab-trigger svg{ width:18px; height:18px; }
+.tab-trigger:hover{ color:var(--text); }
+.tab-trigger.active{ background:var(--surface); color:var(--accent); box-shadow:0 6px 18px -12px rgba(0,0,0,.4); }
+
+.tabs-body{ margin-top:2rem; background:var(--surface); border:1px solid var(--line); border-radius:24px; padding:clamp(1.4rem,4vw,3.5rem); }
+.tab-panel{ display:none; gap:clamp(2rem,5vw,3.5rem); align-items:center; grid-template-columns:1fr; }
+.tab-panel.active{ display:grid; animation:fade .4s var(--ease); }
+@media(min-width:900px){ .tab-panel{ grid-template-columns:1fr 1fr; } }
+@keyframes fade{ from{ opacity:0; transform:translateY(8px); } }
+.tab-copy .badge{ display:inline-block; align-self:flex-start; width:fit-content; padding:.3rem .8rem; border:1px solid var(--line); border-radius:999px; background:var(--bg); font-size:.72rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); margin-bottom:1.1rem; }
+.tab-copy h3{ font-family:var(--font-display); font-size:clamp(1.9rem,4vw,3rem); line-height:.98; letter-spacing:.02em; margin-bottom:1rem; color:var(--text); }
+.tab-copy p{ color:var(--muted); font-size:1.02rem; margin-bottom:1.6rem; }
+.tab-img{ border-radius:16px; overflow:hidden; aspect-ratio:5/4; border:1px solid var(--line); }
+.tab-img img{ width:100%; height:100%; object-fit:cover; filter:grayscale(.12) contrast(1.04); }
+
+/* ============================================================
+   9. BARBERS  (component 4 — infinite auto-slider)
+   ============================================================ */
+.barbers .slider{ margin-top:clamp(1.5rem,4vw,2.6rem); width:100%; overflow:hidden;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+  mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); }
+.track{ display:flex; gap:22px; width:max-content; animation:scrollX 34s linear infinite; }
+.barbers .slider:hover .track{ animation-play-state:paused; }
+@keyframes scrollX{ to{ transform:translateX(-50%); } }
+.slide{
+  position:relative; flex:none; width:clamp(220px,26vw,300px); aspect-ratio:3/4;
+  border-radius:18px; overflow:hidden; border:1px solid var(--line);
+  box-shadow:0 24px 50px -30px rgba(0,0,0,.9); transition:transform .4s var(--ease);
+}
+.slide:hover{ transform:scale(1.04); }
+.slide img{ width:100%; height:100%; object-fit:cover; filter:grayscale(.3) contrast(1.05); transition:filter .4s; }
+.slide:hover img{ filter:grayscale(0) contrast(1.05); }
+.slide figcaption{ position:absolute; left:0; right:0; bottom:0; padding:1.4rem 1.1rem .95rem; background:linear-gradient(180deg,transparent,rgba(0,0,0,.82)); }
+.slide .s-name{ display:block; font-family:var(--font-display); font-size:1.5rem; letter-spacing:.04em; color:#fff; line-height:1; }
+.slide .s-role{ display:block; font-size:.68rem; letter-spacing:.2em; text-transform:uppercase; color:var(--brass-lt); margin-top:.4rem; }
+
+/* ============================================================
+   10. TESTIMONIALS  (component 5 — draggable shuffle cards)
+   ============================================================ */
+#reviews{ overflow-x:clip; }   /* keep the fanned cards from bleeding past the screen edge on mobile */
+.tcards-stage{ display:flex; flex-direction:column; align-items:center; }
+.tcards{ position:relative; height:440px; width:330px; margin:0 auto; touch-action:pan-y; }
+.tcard{
+  position:absolute; left:0; top:0; width:330px; height:440px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1.3rem; text-align:center;
+  padding:2rem; border-radius:22px; border:2px solid var(--line);
+  background:color-mix(in srgb, var(--surface) 80%, transparent); backdrop-filter:blur(8px);
+  box-shadow:0 28px 60px -30px rgba(0,0,0,.85);
+  transition:transform .35s var(--ease), box-shadow .35s;
+}
+.tcard.front{ transform:translateX(0) rotate(-6deg); z-index:3; cursor:grab; touch-action:none; }
+.tcard.front:active{ cursor:grabbing; }
+.tcard.middle{ transform:translateX(33%) rotate(0deg); z-index:2; }
+.tcard.back{ transform:translateX(66%) rotate(6deg); z-index:1; }
+.tcard.dragging{ transition:none; }
+.tcard img{ width:108px; height:108px; border-radius:50%; object-fit:cover; border:2px solid var(--accent); background:var(--surface-2); pointer-events:none; }
+.tcard .quote{ font-family:var(--font-serif); font-style:italic; font-size:1.08rem; line-height:1.5; color:var(--text); }
+.tcard .who{ font-size:.84rem; font-weight:600; color:var(--accent); letter-spacing:.02em; }
+.tcard .stars{ color:var(--brass); letter-spacing:.16em; font-size:.8rem; }
+.t-controls{ display:flex; align-items:center; gap:1rem; margin-top:2.4rem; }
+.t-hint{ font-size:.78rem; color:var(--faint); letter-spacing:.05em; }
+.t-next{ display:inline-flex; align-items:center; gap:.5rem; padding:.6rem 1.1rem; border:1px solid var(--line); border-radius:999px; color:var(--text); font-size:.84rem; font-weight:600; transition:.25s var(--ease); }
+.t-next:hover{ border-color:var(--accent); color:var(--accent); transform:translateY(-2px); }
+.t-next svg{ width:16px; height:16px; }
+
+/* ============================================================
+   11. BOOKING BAND + FOOTER
+   ============================================================ */
+.book-grid{ display:grid; gap:clamp(2rem,4vw,3.5rem); grid-template-columns:1fr; align-items:center; }
+@media(min-width:860px){ .book-grid{ grid-template-columns:1.1fr .9fr; } }
+.book h2{ margin:.8rem 0 1.1rem; }
+.book .lead{ margin-bottom:1.8rem; }
+.book-cta{ display:flex; flex-wrap:wrap; gap:.8rem; }
+.book-info{ background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:clamp(1.5rem,3vw,2.2rem); }
+.book-info .ih{ display:flex; align-items:center; gap:.9rem; margin-bottom:1.2rem; }
+.book-info .ih .pole{ height:44px; }
+.book-info .ih h3{ font-family:var(--font-display); font-size:1.6rem; letter-spacing:.03em; }
+.hours{ display:grid; gap:.55rem; margin-bottom:1.4rem; }
+.hours li{ display:flex; justify-content:space-between; gap:1rem; padding-bottom:.55rem; border-bottom:1px dashed var(--line); font-size:.92rem; }
+.hours .t{ font-family:var(--font-serif); }
+.hours .closed{ color:var(--oxblood); font-style:italic; font-family:var(--font-serif); }
+.hours .today{ color:var(--accent); font-weight:600; }
+.contact-row{ display:flex; align-items:center; gap:.7rem; color:var(--muted); font-size:.92rem; padding:.3rem 0; }
+.contact-row svg{ width:17px; height:17px; color:var(--accent); flex:none; }
+.contact-row a:hover{ color:var(--accent); }
+
+.footer{ background:var(--ink); color:var(--cream); padding:clamp(48px,6vw,72px) 0 30px; border-top:1px solid rgba(243,233,216,.08); }
+.foot-grid{ display:grid; gap:2.2rem; grid-template-columns:1fr; }
+@media(min-width:720px){ .foot-grid{ grid-template-columns:1.6fr 1fr 1fr; } }
+.foot-brand p{ color:var(--cream-dim); max-width:34ch; font-size:.92rem; margin-top:1rem; }
+.foot-soc{ display:flex; gap:.6rem; margin-top:1.3rem; }
+.foot-soc a{ width:40px; height:40px; border-radius:50%; border:1px solid rgba(243,233,216,.13); display:grid; place-items:center; color:var(--cream-dim); transition:.25s var(--ease); }
+.foot-soc a:hover{ color:#1a1209; background:var(--brass); border-color:var(--brass); transform:translateY(-3px); }
+.foot-soc svg{ width:18px; height:18px; }
+.foot-col h5{ font-size:.72rem; letter-spacing:.2em; text-transform:uppercase; color:var(--brass); margin-bottom:1rem; }
+.foot-col a, .foot-col p{ display:block; color:var(--cream-dim); font-size:.92rem; padding:.3rem 0; transition:color .2s; }
+.foot-col a:hover{ color:var(--cream); }
+.foot-bottom{ margin-top:clamp(2.4rem,5vw,3.6rem); padding-top:1.4rem; border-top:1px solid rgba(243,233,216,.1); display:flex; flex-wrap:wrap; gap:.8rem; align-items:center; justify-content:space-between; font-size:.8rem; color:var(--cream-faint); }
+.foot-bottom a:hover{ color:var(--brass); }
+
+/* ============================================================
+   12. SCROLL REVEAL + A11Y
+   ============================================================ */
+.reveal{ opacity:0; transform:translateY(14px); filter:blur(2px); transition:opacity .7s var(--ease), transform .7s var(--ease), filter .7s var(--ease); }
+.reveal.in{ opacity:1; transform:none; filter:none; }
+.reveal.d1{ transition-delay:.07s; } .reveal.d2{ transition-delay:.14s; } .reveal.d3{ transition-delay:.21s; }
+
+/* Scroll-scrubbed reveals where supported — content eases in tied to scroll position,
+   so each section flows in instead of popping. Falls back to the JS toggle above. */
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion: no-preference){
+    .reveal{ transition:none; animation:revealUp linear both; animation-timeline:view(); animation-range:entry 0% entry 42%; }
+    .reveal.d1{ animation-range:entry 6% entry 48%; }
+    .reveal.d2{ animation-range:entry 11% entry 53%; }
+    .reveal.d3{ animation-range:entry 16% entry 58%; }
+  }
+  @keyframes revealUp{ from{ opacity:0; transform:translateY(14px); filter:blur(2px); } to{ opacity:1; transform:none; filter:none; } }
+}
+
+:focus-visible{ outline:2px solid var(--brass); outline-offset:3px; border-radius:3px; }
+@media(prefers-reduced-motion:reduce){
+  *{ animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+  .reveal{ opacity:1; transform:none; filter:none; }
+  .track{ animation:none !important; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ====================== ANNOUNCEMENT BAR ====================== -->
+<div class="topbar">
+  <div class="wrap">
+    <span><strong>Walk-ins welcome</strong></span>
+    <span class="dot"></span>
+    <span class="tb-hide">Open Tue–Sun</span>
+    <span class="dot tb-hide"></span>
+    <!-- EDIT address -->
+    <span>📍 84 Carlisle Road, Old Town</span>
+  </div>
+</div>
+
+<!-- ====================== HEADER ====================== -->
+<header class="header" id="top">
+  <div class="wrap">
+    <a href="#top" class="brand" aria-label="Oak & Razor home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="22" r="4"/><circle cx="9" cy="10" r="4"/><path d="M12 13l13 9M12 19l13-9"/></svg>
+      </span>
+      <!-- EDIT shop name -->
+      <span class="brand-name">Oak &amp; Razor<small>Barbershop</small></span>
+    </a>
+
+    <nav class="nav" aria-label="Primary">
+      <a href="#services">Services</a>
+      <a href="#about">The Shop</a>
+      <a href="#barbers">Barbers</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#book">Visit</a>
+    </nav>
+
+    <a href="#book" class="btn header-cta">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      Book a Chair
+    </a>
+
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="scrim" id="scrim"></div>
+<nav class="drawer" id="drawer" aria-label="Mobile">
+  <a href="#services">Services</a>
+  <a href="#about">The Shop</a>
+  <a href="#barbers">Barbers</a>
+  <a href="#reviews">Reviews</a>
+  <a href="#book">Visit</a>
+  <a href="#book" class="btn">Book a Chair</a>
+</nav>
+
+<main>
+
+<!-- ====================== 1. HERO (image accordion) ====================== -->
+<section class="hero section dark" id="home">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow reveal">Est. 2012 · Neighbourhood Barbershop</span>
+      <h1 class="reveal d1">Look sharp,<br><span class="ital">feel sharper.</span></h1>
+      <p class="lead reveal d2">Old-school barbering with a modern edge. Skin fades, scissor work, beard sculpting and the hot-towel straight-razor shave your grandfather would recognise — in a chair that feels like home.</p>
+      <div class="hero-cta reveal d3">
+        <a href="#book" class="btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          Book Appointment
+        </a>
+        <a href="#services" class="btn ghost">View Services</a>
+      </div>
+      <div class="hero-stats reveal d3">
+        <div class="stat"><div class="n">12</div><div class="l">Years on the block</div></div>
+        <div class="stat"><div class="n">40<span class="unit">k</span></div><div class="l">Cuts &amp; counting</div></div>
+        <div class="stat"><div class="n"><span class="unit">★</span> 4.9</div><div class="l">600+ reviews</div></div>
+      </div>
+    </div>
+
+    <!-- The interactive image accordion (hover a panel to expand) -->
+    <div class="hero-acc-wrap reveal d2">
+      <div class="acc" id="acc" role="tablist" aria-label="Our signature services">
+        <!-- EDIT panel photos / captions -->
+        <div class="acc-item" data-acc tabindex="0">
+          <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=700&q=70" alt="Classic haircut" onerror="this.style.opacity=0">
+          <span class="acc-cap">Classic Cut</span>
+        </div>
+        <div class="acc-item" data-acc tabindex="0">
+          <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=700&q=70" alt="Skin fade" onerror="this.style.opacity=0">
+          <span class="acc-cap">Skin Fade</span>
+        </div>
+        <div class="acc-item" data-acc tabindex="0">
+          <img src="https://images.unsplash.com/photo-1503443207922-dff7d543fd0e?auto=format&fit=crop&w=700&q=70" alt="Beard sculpting" onerror="this.style.opacity=0">
+          <span class="acc-cap">Beard Sculpt</span>
+        </div>
+        <div class="acc-item active" data-acc tabindex="0">
+          <img src="https://images.unsplash.com/photo-1493256338651-d82f7acb2b38?auto=format&fit=crop&w=700&q=70" alt="Hot towel shave" onerror="this.style.opacity=0">
+          <span class="acc-cap">Hot Towel Shave</span>
+        </div>
+        <div class="acc-item" data-acc tabindex="0">
+          <img src="https://images.unsplash.com/photo-1517832606299-7ae9b720a186?auto=format&fit=crop&w=700&q=70" alt="Styling" onerror="this.style.opacity=0">
+          <span class="acc-cap">Styling</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== 2. SERVICES (overlapping cards) ====================== -->
+<section class="section light" id="services">
+  <div class="wrap">
+    <header class="sec-head center">
+      <span class="eyebrow center reveal">Our Services</span>
+      <h2 class="h-section reveal d1">What We Do <span class="ital">Best</span></h2>
+      <p class="lead reveal d2" style="text-align:center">From a quick tidy-up to the full grooming ritual — every visit finishes with a hot towel and a clean neck line.</p>
+    </header>
+
+    <!-- EDIT services, photos & "from" prices -->
+    <div class="svc-grid">
+      <div class="svc-card reveal">
+        <div class="svc-imgs">
+          <img class="back"  src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=400&q=70" alt="Skin fade" onerror="this.style.display='none'">
+          <img class="front" src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=400&q=70" alt="Classic haircut" onerror="this.style.display='none'">
+        </div>
+        <h3>Haircuts &amp; Fades <span class="from">from $30</span></h3>
+      </div>
+      <div class="svc-card reveal d1">
+        <div class="svc-imgs">
+          <img class="back"  src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=400&q=70" alt="Beard line up" onerror="this.style.display='none'">
+          <img class="front" src="https://images.unsplash.com/photo-1503443207922-dff7d543fd0e?auto=format&fit=crop&w=400&q=70" alt="Beard trim" onerror="this.style.display='none'">
+        </div>
+        <h3>Beard Grooming <span class="from">from $22</span></h3>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-imgs">
+          <img class="back"  src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=400&q=70" alt="Barber at work" onerror="this.style.display='none'">
+          <img class="front" src="https://images.unsplash.com/photo-1493256338651-d82f7acb2b38?auto=format&fit=crop&w=400&q=70" alt="Hot towel shave" onerror="this.style.display='none'">
+        </div>
+        <h3>Hot Towel Shave <span class="from">from $40</span></h3>
+      </div>
+      <div class="svc-card reveal d1">
+        <div class="svc-imgs">
+          <img class="back"  src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=400&q=70" alt="Young client" onerror="this.style.display='none'">
+          <img class="front" src="https://images.unsplash.com/photo-1517832606299-7ae9b720a186?auto=format&fit=crop&w=400&q=70" alt="Styling" onerror="this.style.display='none'">
+        </div>
+        <h3>Kids &amp; Seniors <span class="from">from $20</span></h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== 3. ABOUT (tabbed feature) ====================== -->
+<section class="section light" id="about" style="background:var(--paper-3)">
+  <div class="wrap">
+    <header class="sec-head center">
+      <span class="eyebrow center reveal">About The Shop</span>
+      <h2 class="h-section reveal d1">More Than a <span class="ital">Haircut</span></h2>
+      <p class="lead reveal d2" style="text-align:center">Three chairs, one standard — sharp work, honest prices and a place where everybody knows your name.</p>
+    </header>
+
+    <div class="tabs reveal d2">
+      <div class="tabs-list" role="tablist" aria-label="About Oak & Razor">
+        <button class="tab-trigger active" data-tab="t1" role="tab" aria-selected="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12"/></svg>
+          Our Craft
+        </button>
+        <button class="tab-trigger" data-tab="t2" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11a7 7 0 0 1 14 0v4a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><path d="M5 14H4a2 2 0 0 1 0-4h1M19 14h1a2 2 0 0 0 0-4h-1M8 18v2M16 18v2"/></svg>
+          The Atmosphere
+        </button>
+        <button class="tab-trigger" data-tab="t3" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4M9 2v5L6.5 12.5A3 3 0 0 0 9.2 17h5.6a3 3 0 0 0 2.7-4.5L15 7V2"/><path d="M8 12h8"/></svg>
+          Premium Grooming
+        </button>
+      </div>
+
+      <div class="tabs-body">
+        <!-- EDIT tab content & photos -->
+        <div class="tab-panel active" data-panel="t1" role="tabpanel">
+          <div class="tab-copy">
+            <span class="badge">Master Barbers</span>
+            <h3>Precision in every pass.</h3>
+            <p>No stylists, no rush — just master barbers with decades of combined experience behind every chair. Scissor over comb, razor-sharp lines and a finish that holds long after you leave.</p>
+            <a href="#book" class="btn">Book a Chair</a>
+          </div>
+          <div class="tab-img"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=70" alt="A barber giving a precise haircut" onerror="this.parentElement.style.display='none'"></div>
+        </div>
+
+        <div class="tab-panel" data-panel="t2" role="tabpanel">
+          <div class="tab-copy">
+            <span class="badge">Your Local</span>
+            <h3>Pull up a chair, stay a while.</h3>
+            <p>Warm leather, good music and the espresso machine always on. Oak &amp; Razor isn't a conveyor belt — it's the best fifteen minutes of your week, and the conversation comes free.</p>
+            <a href="#book" class="btn">Visit Us</a>
+          </div>
+          <div class="tab-img"><img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=800&q=70" alt="The interior of the barbershop" onerror="this.parentElement.style.display='none'"></div>
+        </div>
+
+        <div class="tab-panel" data-panel="t3" role="tabpanel">
+          <div class="tab-copy">
+            <span class="badge">Top Shelf</span>
+            <h3>Only the good stuff.</h3>
+            <p>Premium pomades, beard oils and aftercare we actually use ourselves — and sell at the front counter. Fresh blades and sanitised tools for every single client, every single time.</p>
+            <a href="#book" class="btn">Book a Chair</a>
+          </div>
+          <div class="tab-img"><img src="https://images.unsplash.com/photo-1622287162716-f311baa1a2b8?auto=format&fit=crop&w=800&q=70" alt="Styled finish and grooming products" onerror="this.parentElement.style.display='none'"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== 4. BARBERS (infinite auto-slider) ====================== -->
+<section class="section dark barbers" id="barbers">
+  <div class="wrap sec-head center" style="margin-bottom:0">
+    <span class="eyebrow center reveal">The Crew</span>
+    <h2 class="h-section reveal d1">Meet Your <span class="ital">Barbers</span></h2>
+    <p class="lead reveal d2" style="text-align:center">A tight-knit team of master barbers — each with their own specialty and their own chair.</p>
+  </div>
+
+  <!-- duplicated set creates the seamless loop; EDIT barbers below -->
+  <div class="slider">
+    <div class="track">
+      <figure class="slide"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=500&q=70" alt="Marcus" onerror="this.style.opacity=0"><figcaption><span class="s-name">Marcus</span><span class="s-role">Master Barber · Founder</span></figcaption></figure>
+      <figure class="slide"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=70" alt="Tony" onerror="this.style.opacity=0"><figcaption><span class="s-name">Tony</span><span class="s-role">Senior Barber · Fades</span></figcaption></figure>
+      <figure class="slide"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=500&q=70" alt="Sofia" onerror="this.style.opacity=0"><figcaption><span class="s-name">Sofia</span><span class="s-role">Barber · Beard Stylist</span></figcaption></figure>
+      <figure class="slide"><img src="https://images.unsplash.com/photo-1531427186611-ecfd6d936c79?auto=format&fit=crop&w=500&q=70" alt="Dev" onerror="this.style.opacity=0"><figcaption><span class="s-name">Dev</span><span class="s-role">Barber · Modern Styles</span></figcaption></figure>
+      <!-- duplicate -->
+      <figure class="slide" aria-hidden="true"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=500&q=70" alt="" onerror="this.style.opacity=0"><figcaption><span class="s-name">Marcus</span><span class="s-role">Master Barber · Founder</span></figcaption></figure>
+      <figure class="slide" aria-hidden="true"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=70" alt="" onerror="this.style.opacity=0"><figcaption><span class="s-name">Tony</span><span class="s-role">Senior Barber · Fades</span></figcaption></figure>
+      <figure class="slide" aria-hidden="true"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=500&q=70" alt="" onerror="this.style.opacity=0"><figcaption><span class="s-name">Sofia</span><span class="s-role">Barber · Beard Stylist</span></figcaption></figure>
+      <figure class="slide" aria-hidden="true"><img src="https://images.unsplash.com/photo-1531427186611-ecfd6d936c79?auto=format&fit=crop&w=500&q=70" alt="" onerror="this.style.opacity=0"><figcaption><span class="s-name">Dev</span><span class="s-role">Barber · Modern Styles</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== 5. TESTIMONIALS (shuffle cards) ====================== -->
+<section class="section dark" id="reviews">
+  <div class="wrap sec-head center">
+    <span class="eyebrow center reveal">Word on the Street</span>
+    <h2 class="h-section reveal d1">What the <span class="ital">Regulars</span> Say</h2>
+  </div>
+
+  <div class="tcards-stage reveal d1">
+    <div class="tcards" id="tcards">
+      <!-- EDIT reviews (img = i.pravatar.cc/128?img=N, any number 1–70) -->
+      <article class="tcard front" data-tcard>
+        <img src="https://i.pravatar.cc/160?img=12" alt="James M." onerror="this.style.opacity=0">
+        <span class="stars">★★★★★</span>
+        <p class="quote">"Best fade I've had in fifteen years of looking. Tony actually listens, and the hot towel at the end is worth the price alone."</p>
+        <span class="who">James M. — Regular since 2019</span>
+      </article>
+      <article class="tcard middle" data-tcard>
+        <img src="https://i.pravatar.cc/160?img=32" alt="Priya A." onerror="this.style.opacity=0">
+        <span class="stars">★★★★★</span>
+        <p class="quote">"Took my 6-year-old for his first proper cut. Dev was so patient and kind — we both walked out grinning. This is our shop now."</p>
+        <span class="who">Priya A. — Local parent</span>
+      </article>
+      <article class="tcard back" data-tcard>
+        <img src="https://i.pravatar.cc/160?img=8" alt="Liam C." onerror="this.style.opacity=0">
+        <span class="stars">★★★★★</span>
+        <p class="quote">"Got the full service before my wedding. Sofia shaped my beard perfectly and the whole crew made it an event. Sharpest I've ever looked."</p>
+        <span class="who">Liam C. — Groom, 2025</span>
+      </article>
+    </div>
+
+    <div class="t-controls">
+      <span class="t-hint">Drag the top card, or</span>
+      <button class="t-next" id="tNext" aria-label="Next review">
+        Next review
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== BOOKING / VISIT ====================== -->
+<section class="section dark book" id="book">
+  <div class="wrap book-grid">
+    <div>
+      <span class="eyebrow reveal">Reserve a Chair</span>
+      <h2 class="h-section reveal d1">Book Your <span class="ital">Visit</span></h2>
+      <p class="lead reveal d2">Walk-ins are always welcome, but a quick call locks in your barber and your time. We'll have the coffee on.</p>
+      <div class="book-cta reveal d2">
+        <!-- EDIT phone number (tel: link) -->
+        <a href="tel:+15550184420" class="btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Call (555) 018-4420
+        </a>
+        <!-- EDIT: swap href for your Fresha / Booksy / Calendly link -->
+        <a href="#" class="btn ghost">Book Online</a>
+      </div>
+    </div>
+
+    <div class="book-info reveal d1">
+      <div class="ih"><span class="pole" aria-hidden="true"></span><h3>Opening Hours</h3></div>
+      <ul class="hours">
+        <li><span class="d closed">Monday</span><span class="t closed">Closed</span></li>
+        <li><span class="d">Tuesday – Friday</span><span class="t">9:00 — 19:00</span></li>
+        <li><span class="d">Saturday</span><span class="t">8:00 — 18:00</span></li>
+        <li><span class="d">Sunday</span><span class="t">10:00 — 16:00</span></li>
+      </ul>
+      <!-- EDIT contact details -->
+      <div class="contact-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> 84 Carlisle Road, Old Town</div>
+      <div class="contact-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z" fill="none"/><path d="M22 6l-10 7L2 6"/></svg> <a href="mailto:hello@oakandrazor.com">hello@oakandrazor.com</a></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ====================== FOOTER ====================== -->
+<footer class="footer">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a href="#top" class="brand" aria-label="Oak & Razor home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="22" r="4"/><circle cx="9" cy="10" r="4"/><path d="M12 13l13 9M12 19l13-9"/></svg>
+        </span>
+        <span class="brand-name">Oak &amp; Razor<small>Barbershop</small></span>
+      </a>
+      <p>Classic cuts, straight razors and good company since 2012. Sharp work, honest prices — your neighbourhood chair.</p>
+      <div class="foot-soc">
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.5 9.9v-7H8v-2.9h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6v1.9h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg></a>
+        <a href="#" aria-label="Phone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+      </div>
+    </div>
+    <div class="foot-col">
+      <h5>Explore</h5>
+      <a href="#services">Services</a>
+      <a href="#about">The Shop</a>
+      <a href="#barbers">Barbers</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#book">Book a Visit</a>
+    </div>
+    <div class="foot-col">
+      <h5>Visit</h5>
+      <p>84 Carlisle Road<br>Old Town</p>
+      <a href="tel:+15550184420">(555) 018-4420</a>
+      <a href="mailto:hello@oakandrazor.com">hello@oakandrazor.com</a>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© <span id="year">2026</span> Oak &amp; Razor Barbershop. All rights reserved.</span>
+    <span>Walk-ins welcome · Open Tue–Sun</span>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   JS — header, drawer, accordion, tabs, shuffle, reveal
+   ============================================================ */
+(function(){
+  "use strict";
+
+  /* --- header shrink on scroll --- */
+  var header = document.querySelector('.header');
+  var onScroll = function(){ header.classList.toggle('scrolled', window.scrollY > 10); };
+  onScroll(); window.addEventListener('scroll', onScroll, { passive:true });
+
+  /* --- mobile drawer --- */
+  var burger = document.getElementById('burger');
+  var drawer = document.getElementById('drawer');
+  var scrim  = document.getElementById('scrim');
+  function setMenu(open){
+    drawer.classList.toggle('open', open);
+    scrim.classList.toggle('open', open);
+    burger.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  burger.addEventListener('click', function(){ setMenu(!drawer.classList.contains('open')); });
+  scrim.addEventListener('click', function(){ setMenu(false); });
+  drawer.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ setMenu(false); }); });
+
+  /* --- 1. HERO accordion (hover / focus / tap to expand) --- */
+  var accItems = Array.prototype.slice.call(document.querySelectorAll('[data-acc]'));
+  function activate(el){ accItems.forEach(function(i){ i.classList.toggle('active', i === el); }); }
+  accItems.forEach(function(el){
+    el.addEventListener('mouseenter', function(){ activate(el); });
+    el.addEventListener('focus',      function(){ activate(el); });
+    el.addEventListener('click',      function(){ activate(el); });
+  });
+
+  /* --- 3. ABOUT tabs --- */
+  var triggers = Array.prototype.slice.call(document.querySelectorAll('.tab-trigger'));
+  var panels   = Array.prototype.slice.call(document.querySelectorAll('.tab-panel'));
+  triggers.forEach(function(t){
+    t.addEventListener('click', function(){
+      var id = t.getAttribute('data-tab');
+      triggers.forEach(function(x){ var on = x === t; x.classList.toggle('active', on); x.setAttribute('aria-selected', on ? 'true':'false'); });
+      panels.forEach(function(p){ p.classList.toggle('active', p.getAttribute('data-panel') === id); });
+    });
+  });
+
+  /* --- 5. TESTIMONIALS shuffle (drag the front card, or Next button) --- */
+  var stage = document.getElementById('tcards');
+  if (stage){
+    var cards = Array.prototype.slice.call(stage.querySelectorAll('[data-tcard]'));
+    var positions = ['front','middle','back'];
+    function applyPositions(){
+      cards.forEach(function(c, i){
+        c.classList.remove('front','middle','back','dragging');
+        c.classList.add(positions[i]);
+        c.style.transform = '';
+        c.style.transition = '';
+      });
+    }
+    function shuffle(){ positions.unshift(positions.pop()); applyPositions(); }
+
+    var dragging = false, startX = 0, frontEl = null;
+    stage.addEventListener('pointerdown', function(e){
+      var card = e.target.closest('[data-tcard]');
+      if (!card || !card.classList.contains('front')) return;
+      dragging = true; frontEl = card; startX = e.clientX;
+      card.classList.add('dragging');
+      try { card.setPointerCapture(e.pointerId); } catch(err){}
+    });
+    stage.addEventListener('pointermove', function(e){
+      if (!dragging || !frontEl) return;
+      var dx = e.clientX - startX;
+      frontEl.style.transform = 'translateX(' + dx + 'px) rotate(-6deg)';
+    });
+    function endDrag(e){
+      if (!dragging || !frontEl) return;
+      var moved = startX - (e.clientX || startX);
+      frontEl.classList.remove('dragging');
+      frontEl.style.transform = '';
+      if (moved > 110) shuffle();
+      dragging = false; frontEl = null;
+    }
+    stage.addEventListener('pointerup', endDrag);
+    stage.addEventListener('pointercancel', endDrag);
+
+    var next = document.getElementById('tNext');
+    if (next) next.addEventListener('click', shuffle);
+  }
+
+  /* --- scroll reveal --- */
+  /* Modern browsers get the CSS scroll-scrubbed version (animation-timeline:view());
+     only run the JS fade where that isn't supported, so the two never fight. */
+  var supportsView = !!(window.CSS && CSS.supports && CSS.supports('animation-timeline: view()'));
+  if (!supportsView){
+    var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+    if ('IntersectionObserver' in window){
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+      }, { threshold:.12, rootMargin:'0px 0px -6% 0px' });
+      reveals.forEach(function(r){ io.observe(r); });
+    } else { reveals.forEach(function(r){ r.classList.add('in'); }); }
+  }
+
+  /* --- scrollspy (active nav link) --- */
+  var sections = ['services','about','barbers','reviews','book'].map(function(id){ return document.getElementById(id); }).filter(Boolean);
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+  if ('IntersectionObserver' in window && sections.length){
+    var spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){
+          navLinks.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id); });
+        }
+      });
+    }, { rootMargin:'-45% 0px -50% 0px' });
+    sections.forEach(function(s){ spy.observe(s); });
+  }
+
+  /* --- footer year --- */
+  var y = document.getElementById('year'); if (y) y.textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
