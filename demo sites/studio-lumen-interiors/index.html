@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ============================================================= -->
+<!-- EDIT: SEO / SOCIAL  — change title, description, URLs, image   -->
+<!-- ============================================================= -->
+<title>Studio Lumen — Interior Design Studio in Amsterdam</title>
+<meta name="description" content="Studio Lumen is an Amsterdam interior design studio creating calm, light-filled homes. Full-service residential interior design, from first sketch to final styling.">
+<link rel="canonical" href="https://www.studiolumen.nl/">
+<meta name="theme-color" content="#16243D">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Studio Lumen — Interior Design Studio in Amsterdam">
+<meta property="og:description" content="Calm, light-filled homes. Full-service residential interior design in Amsterdam.">
+<meta property="og:url" content="https://www.studiolumen.nl/">
+<meta property="og:image" content="https://www.studiolumen.nl/og-image.jpg"><!-- EDIT: add a 1200x630 og-image.jpg -->
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Studio Lumen — Interior Design Studio in Amsterdam">
+<meta name="twitter:description" content="Calm, light-filled homes. Full-service residential interior design in Amsterdam.">
+<meta name="twitter:image" content="https://www.studiolumen.nl/og-image.jpg">
+
+<!-- Favicon + Apple touch (inline SVG monogram) -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%2316243D'/%3E%3Ctext x='50' y='70' font-family='Georgia,serif' font-size='62' fill='%23FBFAF8' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%2316243D'/%3E%3Ctext x='50' y='70' font-family='Georgia,serif' font-size='62' fill='%23FBFAF8' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+
+<!-- Structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Studio Lumen",
+  "description": "Amsterdam interior design studio creating calm, light-filled residential homes.",
+  "image": "https://www.studiolumen.nl/og-image.jpg",
+  "url": "https://www.studiolumen.nl/",
+  "telephone": "+31201234567",
+  "email": "studio@studiolumen.nl",
+  "priceRange": "$$$",
+  "areaServed": "Netherlands",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Keizersgracht 123",
+    "postalCode": "1015 CW",
+    "addressLocality": "Amsterdam",
+    "addressCountry": "NL"
+  },
+  "sameAs": [
+    "https://www.instagram.com/",
+    "https://www.pinterest.com/",
+    "https://www.linkedin.com/"
+  ]
+}
+</script>
+
+<style>
+/* ============================================================
+   DESIGN TOKENS  — edit the palette here only (RGB vars too)
+   ============================================================ */
+:root{
+  --paper:#FBFAF8;   --paper-rgb:251,250,248;
+  --surface:#FFFFFF; --surface-rgb:255,255,255;
+  --ink:#16243D;     --ink-rgb:22,36,61;
+  --navy:#24395E;    --navy-rgb:36,57,94;
+  --text:#2B3140;    --text-rgb:43,49,64;
+  --stone:#9A968C;   --stone-rgb:154,150,140;
+  --line:#E4E1D9;    --line-rgb:228,225,217;
+  --on-dark:#EDEAE3;
+  --on-dark-muted:#9FB0CC;
+
+  --radius:4px;
+  --radius-btn:2px;
+  --maxw:1240px;
+  --pad-section:clamp(4.5rem,10vw,8.5rem);
+
+  --font-display:'Jost',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --font-body:'Newsreader',Georgia,'Times New Roman',serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--text);
+  font-family:var(--font-body);
+  font-size:1.0625rem;
+  line-height:1.75;
+  font-weight:400;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+button{font:inherit;cursor:pointer;}
+section[id]{scroll-margin-top:90px;}
+
+h1,h2,h3{
+  font-family:var(--font-display);
+  font-weight:300;
+  color:var(--ink);
+  margin:0;
+  line-height:1.18;
+}
+
+.container{max-width:var(--maxw);margin:0 auto;padding:0 clamp(1.25rem,5vw,3rem);}
+.section{padding:var(--pad-section) 0;}
+
+/* Typographic helpers */
+.eyebrow{
+  font-family:var(--font-display);
+  font-weight:400;
+  font-size:.72rem;
+  letter-spacing:.36em;
+  text-transform:uppercase;
+  color:var(--stone);
+  display:inline-block;
+  margin:0 0 1.4rem;
+}
+.section-title{
+  font-size:clamp(1.85rem,3.6vw,2.7rem);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+.lead{
+  font-size:clamp(1.1rem,1.7vw,1.35rem);
+  line-height:1.7;
+  color:var(--text);
+  max-width:62ch;
+}
+p{max-width:65ch;}
+
+/* Buttons */
+.btn{
+  display:inline-flex;align-items:center;gap:.65em;
+  font-family:var(--font-display);
+  font-weight:400;font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;
+  padding:1.05rem 1.9rem;
+  border-radius:var(--radius-btn);
+  border:1px solid var(--ink);
+  background:var(--ink);color:var(--paper);
+  transition:background .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease),transform .35s var(--ease);
+}
+.btn:hover{background:var(--navy);border-color:var(--navy);}
+.btn:active{transform:translateY(1px);}
+.btn .arr{transition:transform .35s var(--ease);}
+.btn:hover .arr{transform:translateX(4px);}
+.btn--ghost{background:transparent;color:var(--ink);}
+.btn--ghost:hover{background:var(--ink);color:var(--paper);}
+.btn--light{background:var(--paper);color:var(--ink);border-color:var(--paper);}
+.btn--light:hover{background:transparent;color:var(--paper);border-color:var(--paper);}
+
+/* Focus visibility (accessibility) */
+:focus-visible{outline:2px solid var(--navy);outline-offset:3px;border-radius:2px;}
+.section--dark :focus-visible{outline-color:var(--on-dark);}
+
+/* Skip link */
+.skip{
+  position:absolute;left:1rem;top:-3rem;z-index:300;
+  background:var(--ink);color:var(--paper);
+  padding:.7rem 1.1rem;border-radius:var(--radius-btn);
+  font-family:var(--font-display);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;
+  transition:top .25s var(--ease);
+}
+.skip:focus{top:1rem;}
+
+/* ============================================================
+   NAV
+   ============================================================ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.5rem clamp(1.25rem,5vw,3rem);
+  transition:background .4s var(--ease),padding .4s var(--ease),box-shadow .4s var(--ease);
+}
+.nav.scrolled{
+  background:rgba(var(--paper-rgb),.92);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  box-shadow:0 1px 0 var(--line);
+  padding-top:1rem;padding-bottom:1rem;
+}
+.wordmark{
+  font-family:var(--font-display);font-weight:400;
+  font-size:1rem;letter-spacing:.34em;text-transform:uppercase;color:var(--ink);
+}
+.nav-links{display:flex;align-items:center;gap:2.4rem;}
+.nav-links a{
+  font-family:var(--font-display);font-weight:400;
+  font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);
+  position:relative;padding:.2rem 0;
+}
+.nav-links a:not(.nav-cta)::after{
+  content:"";position:absolute;left:0;bottom:-2px;height:1px;width:0;background:var(--navy);
+  transition:width .35s var(--ease);
+}
+.nav-links a:not(.nav-cta):hover::after{width:100%;}
+.nav-cta{
+  border:1px solid var(--ink);padding:.7rem 1.3rem;border-radius:var(--radius-btn);
+  transition:background .35s var(--ease),color .35s var(--ease);
+}
+.nav-cta:hover{background:var(--ink);color:var(--paper);}
+
+.nav-toggle{
+  display:none;background:none;border:none;color:var(--ink);
+  width:44px;height:44px;align-items:center;justify-content:center;
+}
+.nav-toggle svg{width:26px;height:26px;}
+
+/* Mobile drawer */
+.drawer{
+  position:fixed;inset:0;z-index:200;
+  background:var(--paper);
+  transform:translateX(100%);
+  transition:transform .45s var(--ease);
+  display:flex;flex-direction:column;
+  padding:1.5rem clamp(1.25rem,5vw,3rem);
+  visibility:hidden;
+}
+.drawer.open{transform:none;visibility:visible;}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;}
+.drawer-close{background:none;border:none;color:var(--ink);width:44px;height:44px;display:flex;align-items:center;justify-content:center;}
+.drawer-close svg{width:26px;height:26px;}
+.drawer-links{display:flex;flex-direction:column;gap:.4rem;margin-top:auto;margin-bottom:auto;}
+.drawer-links a{
+  font-family:var(--font-display);font-weight:300;
+  font-size:1.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);
+  padding:.6rem 0;border-bottom:1px solid var(--line);
+}
+.drawer-foot{font-family:var(--font-display);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--stone);}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{
+  position:relative;min-height:100svh;min-height:100vh;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  overflow:hidden;
+}
+.hero-media{position:absolute;inset:0;background:linear-gradient(135deg,#e7ebef,#d9dfe6);}
+.hero-media img{width:100%;height:100%;object-fit:cover;}
+.hero-media::after{ /* light scrim + halo so nav + headline stay legible over busy photos */
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(120% 78% at 50% 52%, rgba(var(--paper-rgb),.58), rgba(var(--paper-rgb),0) 62%),
+    linear-gradient(180deg,rgba(var(--paper-rgb),.5) 0%,rgba(var(--paper-rgb),.3) 40%,rgba(var(--paper-rgb),.52) 100%);
+}
+.hero-inner{position:relative;z-index:2;padding:7rem 1.5rem 3rem;max-width:920px;text-shadow:0 1px 26px rgba(var(--paper-rgb),.55);}
+.hero h1{
+  font-size:clamp(2.4rem,6.4vw,4.4rem);
+  letter-spacing:.11em;text-transform:uppercase;font-weight:300;
+  line-height:1.16;color:var(--ink);
+}
+.hero .lead{margin:1.6rem auto 0;color:var(--ink);opacity:.85;font-style:italic;text-align:center;}
+.hero-cta{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:2.4rem;}
+.scroll-hint{
+  position:absolute;bottom:1.8rem;left:50%;transform:translateX(-50%);z-index:2;
+  font-family:var(--font-display);font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ink);opacity:.6;
+  display:flex;flex-direction:column;align-items:center;gap:.5rem;
+}
+.scroll-hint .bar{width:1px;height:38px;background:var(--ink);opacity:.4;animation:drop 2.2s var(--ease) infinite;}
+@keyframes drop{0%{transform:scaleY(.3);transform-origin:top;}50%{transform:scaleY(1);transform-origin:top;}100%{transform:scaleY(.3);transform-origin:bottom;}}
+
+/* ============================================================
+   INTRO
+   ============================================================ */
+.intro{text-align:center;}
+.intro .container{max-width:880px;}
+.intro h2{font-size:clamp(1.6rem,3vw,2.4rem);letter-spacing:.04em;line-height:1.3;text-transform:none;font-weight:300;}
+.intro h2 em{font-style:italic;color:var(--navy);}
+
+/* ============================================================
+   WORK
+   ============================================================ */
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;flex-wrap:wrap;margin-bottom:3.2rem;}
+.section-head .eyebrow{margin-bottom:.8rem;}
+.section-head p{color:var(--stone);font-style:italic;margin:0;}
+
+.media{
+  position:relative;overflow:hidden;border-radius:var(--radius);
+  background:linear-gradient(135deg,#e7ebef,#d7dde5);
+  aspect-ratio:var(--ar,4 / 5);
+}
+.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease);}
+.media.failed img{display:none;}
+.media.failed::after{
+  content:"Studio Lumen";position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);letter-spacing:.32em;font-size:.66rem;text-transform:uppercase;color:#8a93a3;
+}
+
+.work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(1.4rem,3vw,2.6rem);}
+.project{display:block;}
+.project:hover .media img{transform:scale(1.05);}
+.project.feature{grid-column:1 / -1;}
+.project.feature .media{aspect-ratio:16 / 9;}
+.project-meta{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-top:1.1rem;padding-bottom:1rem;border-bottom:1px solid var(--line);}
+.project-name{font-family:var(--font-display);font-weight:400;font-size:.92rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);}
+.project-cat{font-style:italic;color:var(--stone);font-size:.95rem;white-space:nowrap;}
+
+/* ============================================================
+   ABOUT
+   ============================================================ */
+.about-grid{display:grid;grid-template-columns:0.85fr 1fr;gap:clamp(2rem,6vw,5rem);align-items:center;}
+.about-media .media{aspect-ratio:4 / 5;}
+.about-body p{margin:0 0 1.3rem;}
+.about-stats{display:flex;gap:2.6rem;flex-wrap:wrap;margin:2.2rem 0;}
+.stat .num{font-family:var(--font-display);font-weight:300;font-size:2.4rem;color:var(--ink);letter-spacing:.02em;line-height:1;}
+.stat .lbl{font-family:var(--font-display);font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--stone);margin-top:.5rem;}
+.signature{font-style:italic;font-size:1.15rem;color:var(--navy);margin-top:.5rem;}
+
+/* ============================================================
+   SERVICES & PROCESS  (dark band)
+   ============================================================ */
+.section--dark{background:var(--ink);color:rgba(var(--paper-rgb),.82);}
+.section--dark h2,.section--dark h3{color:var(--on-dark);}
+.section--dark .eyebrow{color:var(--on-dark-muted);}
+.section--dark .section-head p{color:var(--on-dark-muted);}
+
+.services{display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin-top:1rem;border-top:1px solid rgba(var(--paper-rgb),.16);}
+.service{padding:2.2rem 2rem 2.2rem 0;border-bottom:1px solid rgba(var(--paper-rgb),.16);}
+.service:nth-child(odd){padding-right:3rem;border-right:1px solid rgba(var(--paper-rgb),.16);padding-left:0;}
+.service:nth-child(even){padding-left:3rem;}
+.service .snum{font-family:var(--font-display);font-size:.7rem;letter-spacing:.26em;color:var(--on-dark-muted);}
+.service h3{font-size:1.3rem;letter-spacing:.02em;margin:.8rem 0 .7rem;font-weight:400;}
+.service p{color:rgba(var(--paper-rgb),.7);margin:0;font-size:1rem;}
+
+.process{margin-top:clamp(3rem,7vw,5.5rem);}
+.process-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1.6rem;}
+.step .pnum{font-family:var(--font-display);font-weight:300;font-size:2.2rem;color:var(--on-dark);letter-spacing:.02em;}
+.step .pline{height:1px;background:rgba(var(--paper-rgb),.2);margin:1rem 0;}
+.step h4{font-family:var(--font-display);font-weight:400;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;color:var(--on-dark);margin:0 0 .5rem;}
+.step p{font-size:.92rem;color:rgba(var(--paper-rgb),.62);margin:0;}
+
+/* ============================================================
+   TESTIMONIALS & PRESS
+   ============================================================ */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.6rem,3vw,2.8rem);}
+.quote{border-top:1px solid var(--line);padding-top:1.6rem;}
+.quote blockquote{margin:0;font-style:italic;font-size:1.2rem;line-height:1.6;color:var(--ink);}
+.quote .by{margin-top:1.4rem;font-family:var(--font-display);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--stone);}
+.press{margin-top:clamp(3.5rem,7vw,5.5rem);border-top:1px solid var(--line);padding-top:2.4rem;
+  display:flex;align-items:center;justify-content:center;gap:clamp(1.5rem,5vw,3.5rem);flex-wrap:wrap;}
+.press span{font-family:var(--font-display);font-weight:400;font-size:.82rem;letter-spacing:.28em;text-transform:uppercase;color:var(--stone);}
+
+/* ============================================================
+   CONTACT
+   ============================================================ */
+.contact{background:var(--surface);}
+.contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2.5rem,7vw,6rem);}
+.field{margin-bottom:1.5rem;}
+.field label{display:block;font-family:var(--font-display);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--stone);margin-bottom:.6rem;}
+.field input,.field select,.field textarea{
+  width:100%;background:transparent;border:none;border-bottom:1px solid var(--line);
+  padding:.7rem 0;font-family:var(--font-body);font-size:1.05rem;color:var(--text);
+  transition:border-color .3s var(--ease);
+}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-bottom-color:var(--navy);}
+.field textarea{resize:vertical;min-height:120px;}
+.honeypot{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
+.form-success{
+  display:none;background:rgba(var(--navy-rgb),.06);border:1px solid var(--line);
+  border-radius:var(--radius);padding:1.2rem 1.4rem;color:var(--ink);font-style:italic;margin-bottom:1.5rem;
+}
+.form-success.show{display:block;}
+
+.contact-info dt{font-family:var(--font-display);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--stone);margin-top:1.6rem;}
+.contact-info dd{margin:.4rem 0 0;font-size:1.08rem;color:var(--ink);}
+.contact-info dd a:hover{color:var(--navy);}
+.socials{display:flex;gap:1.4rem;margin-top:2.2rem;}
+.socials a{font-family:var(--font-display);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid transparent;padding-bottom:2px;transition:border-color .3s var(--ease);}
+.socials a:hover{border-bottom-color:var(--navy);}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer{background:var(--ink);color:rgba(var(--paper-rgb),.7);padding:clamp(3.5rem,7vw,5.5rem) 0 2.5rem;}
+.footer-top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2.5rem;padding-bottom:3rem;border-bottom:1px solid rgba(var(--paper-rgb),.14);}
+.footer .f-word{font-family:var(--font-display);font-size:1.05rem;letter-spacing:.34em;text-transform:uppercase;color:var(--on-dark);}
+.footer .f-tag{font-style:italic;margin-top:1rem;color:rgba(var(--paper-rgb),.6);max-width:34ch;}
+.footer h5{font-family:var(--font-display);font-weight:400;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--on-dark-muted);margin:0 0 1.1rem;}
+.footer ul{list-style:none;margin:0;padding:0;}
+.footer li{margin-bottom:.7rem;}
+.footer li a{color:rgba(var(--paper-rgb),.72);font-size:.98rem;transition:color .3s var(--ease);}
+.footer li a:hover{color:var(--on-dark);}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:1.8rem;
+  font-family:var(--font-display);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--on-dark-muted);}
+
+/* ============================================================
+   SCROLL REVEAL
+   ============================================================ */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease);}
+.reveal.in{opacity:1;transform:none;}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:980px){
+  .about-grid{grid-template-columns:1fr;gap:2.5rem;}
+  .contact-grid{grid-template-columns:1fr;}
+  .process-grid{grid-template-columns:repeat(2,1fr);gap:2rem 1.6rem;}
+  .footer-top{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:880px){
+  .nav-links{display:none;}
+  .nav-toggle{display:flex;}
+}
+@media (max-width:640px){
+  .hero h1{font-size:clamp(1.65rem,7vw,2.4rem);letter-spacing:.04em;}
+  .hero .lead{font-size:1.05rem;}
+  .hero-cta{flex-direction:column;align-items:stretch;}
+  .hero-cta .btn{width:100%;justify-content:center;}
+  .work-grid{grid-template-columns:1fr;}
+  .services{grid-template-columns:1fr;}
+  .service:nth-child(odd){padding-right:0;border-right:none;}
+  .service:nth-child(even){padding-left:0;}
+  .quotes{grid-template-columns:1fr;}
+  .process-grid{grid-template-columns:1fr;}
+  .footer-top{grid-template-columns:1fr;}
+  .project-meta{flex-direction:column;gap:.3rem;}
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important;}
+  .reveal{opacity:1;transform:none;}
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ====================== NAV ====================== -->
+<header class="nav" id="nav">
+  <a class="wordmark" href="#top" aria-label="Studio Lumen home" data-i18n="brand">Studio Lumen</a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="#work" data-i18n="nav.work">Work</a>
+    <a href="#studio" data-i18n="nav.studio">Studio</a>
+    <a href="#services" data-i18n="nav.services">Services</a>
+    <a href="#contact" data-i18n="nav.contact">Contact</a>
+    <a href="#contact" class="nav-cta" data-i18n="nav.cta">Start a project</a>
+  </nav>
+  <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+  </button>
+</header>
+
+<!-- ====================== DRAWER (mobile) ====================== -->
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head">
+    <span class="wordmark">Studio Lumen</span>
+    <button class="drawer-close" id="drawerClose" aria-label="Close menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+    </button>
+  </div>
+  <nav class="drawer-links" aria-label="Mobile">
+    <a href="#work">Work</a>
+    <a href="#studio">Studio</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="drawer-foot">Interior Design · Amsterdam</div>
+</div>
+
+<main id="main">
+<span id="top"></span>
+
+<!-- ====================== HERO ====================== -->
+<!-- EDIT: swap hero photo (a bright, airy interior works best) -->
+<section class="hero" aria-label="Introduction">
+  <div class="hero-media">
+    <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=2000&q=80"
+         alt="A bright, minimal living room with a pale sofa and large windows" width="2000" height="1333"
+         fetchpriority="high" onerror="imgFail(this)">
+  </div>
+  <div class="hero-inner">
+    <span class="eyebrow" data-i18n="hero.eyebrow">Interior Design · Amsterdam</span>
+    <h1>Quiet&nbsp;spaces,<br>considered&nbsp;living</h1>
+    <p class="lead" data-i18n="hero.lead">Studio Lumen creates calm, light-filled homes — full-service interior design, from the first sketch to the final styling.</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn" data-i18n="hero.cta1">Start a project <span class="arr" aria-hidden="true">&rarr;</span></a>
+      <a href="#work" class="btn btn--ghost" data-i18n="hero.cta2">View our work</a>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true"><span>Scroll</span><span class="bar"></span></div>
+</section>
+
+<!-- ====================== INTRO ====================== -->
+<section class="section intro">
+  <div class="container reveal">
+    <h2>We design homes that feel <em>calm, collected,</em> and unmistakably yours — spaces that hold the light and grow more loved with time.</h2>
+  </div>
+</section>
+
+<!-- ====================== WORK ====================== -->
+<section class="section" id="work">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Selected Work</span>
+        <h2 class="section-title">A portfolio with room to breathe</h2>
+      </div>
+      <p>A small, considered body of residential work.</p>
+    </div>
+
+    <!-- EDIT: project names, categories, years and photos below -->
+    <div class="work-grid">
+      <a class="project feature reveal" href="#contact" aria-label="Canal House project">
+        <figure class="media" style="--ar:16 / 9;">
+          <img src="https://images.unsplash.com/photo-1600210492493-0946911123ea?auto=format&fit=crop&w=1600&q=80" alt="Light-filled canal house living room" width="1600" height="900" loading="lazy" onerror="imgFail(this)">
+        </figure>
+        <div class="project-meta"><span class="project-name">Canal House</span><span class="project-cat">Residential · Amsterdam · 2025</span></div>
+      </a>
+
+      <a class="project reveal" href="#contact" aria-label="Park Apartment project">
+        <figure class="media">
+          <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80" alt="Serene bedroom with natural light" width="900" height="1125" loading="lazy" onerror="imgFail(this)">
+        </figure>
+        <div class="project-meta"><span class="project-name">Park Apartment</span><span class="project-cat">Residential · 2024</span></div>
+      </a>
+
+      <a class="project reveal" href="#contact" aria-label="Coastal Villa project">
+        <figure class="media">
+          <img src="https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&w=900&q=80" alt="Open coastal villa interior" width="900" height="1125" loading="lazy" onerror="imgFail(this)">
+        </figure>
+        <div class="project-meta"><span class="project-name">Coastal Villa</span><span class="project-cat">Residential · 2024</span></div>
+      </a>
+
+      <a class="project reveal" href="#contact" aria-label="Garden Maisonette project">
+        <figure class="media">
+          <img src="https://images.unsplash.com/photo-1540574163026-643ea20ade25?auto=format&fit=crop&w=900&q=80" alt="Calm dining space opening to a garden" width="900" height="1125" loading="lazy" onerror="imgFail(this)">
+        </figure>
+        <div class="project-meta"><span class="project-name">Garden Maisonette</span><span class="project-cat">Residential · 2023</span></div>
+      </a>
+
+      <a class="project reveal" href="#contact" aria-label="Townhouse Renovation project">
+        <figure class="media">
+          <img src="https://images.unsplash.com/photo-1567016432779-094069958ea5?auto=format&fit=crop&w=900&q=80" alt="Renovated townhouse interior with warm neutrals" width="900" height="1125" loading="lazy" onerror="imgFail(this)">
+        </figure>
+        <div class="project-meta"><span class="project-name">Townhouse Renovation</span><span class="project-cat">Residential · 2022</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== ABOUT / STUDIO ====================== -->
+<section class="section" id="studio">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-media reveal">
+        <!-- EDIT: replace with a portrait of the designer -->
+        <figure class="media">
+          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=80" alt="Portrait of the studio's founder" width="900" height="1125" loading="lazy" onerror="imgFail(this)">
+        </figure>
+      </div>
+      <div class="about-body reveal">
+        <span class="eyebrow">The Studio</span>
+        <h2 class="section-title" style="margin-bottom:1.6rem;">A calm, considered approach</h2>
+        <!-- EDIT: studio story + designer name -->
+        <p>Studio Lumen is an Amsterdam-based interior design studio led by <strong>Eva Lumen</strong>. For over a decade we've created light-filled, liveable homes across the Netherlands and beyond — spaces that feel collected rather than decorated.</p>
+        <p>We take on a small number of projects each year, so every home receives the attention it deserves. Our work begins with how you want to live, then builds the space around it: honest materials, natural light, and pieces chosen to last a lifetime.</p>
+        <div class="about-stats">
+          <div class="stat"><div class="num">12+</div><div class="lbl">Years</div></div>
+          <div class="stat"><div class="num">80+</div><div class="lbl">Homes</div></div>
+          <div class="stat"><div class="num">100%</div><div class="lbl">Bespoke</div></div>
+        </div>
+        <p class="signature">— Eva Lumen, Founder</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== SERVICES & PROCESS (dark) ====================== -->
+<section class="section section--dark" id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">What we do</span>
+        <h2 class="section-title">Services &amp; process</h2>
+      </div>
+      <p>Full-service design, end to end.</p>
+    </div>
+
+    <!-- EDIT: services -->
+    <div class="services reveal">
+      <div class="service"><div class="snum">01</div><h3>Full-service interior design</h3><p>End-to-end design, from spatial planning to the final cushion — fully managed on your behalf.</p></div>
+      <div class="service"><div class="snum">02</div><h3>Renovation &amp; space planning</h3><p>Reworking layouts and light to make a home work harder, flow better, and feel calmer.</p></div>
+      <div class="service"><div class="snum">03</div><h3>Styling &amp; procurement</h3><p>Furniture, art and finishes — sourced, ordered and installed so everything simply arrives.</p></div>
+      <div class="service"><div class="snum">04</div><h3>E-design</h3><p>A considered, made-to-measure design package delivered remotely, for clients anywhere.</p></div>
+    </div>
+
+    <div class="process reveal">
+      <div class="process-grid">
+        <div class="step"><div class="pnum">01</div><div class="pline"></div><h4>Consultation</h4><p>We listen — to how you live, and how you want to feel at home.</p></div>
+        <div class="step"><div class="pnum">02</div><div class="pline"></div><h4>Concept</h4><p>Moodboards, palettes and plans that set the direction.</p></div>
+        <div class="step"><div class="pnum">03</div><div class="pline"></div><h4>Design</h4><p>Detailed drawings, finishes and furniture, refined together.</p></div>
+        <div class="step"><div class="pnum">04</div><div class="pline"></div><h4>Build</h4><p>Procurement and on-site management, handled for you.</p></div>
+        <div class="step"><div class="pnum">05</div><div class="pline"></div><h4>Reveal</h4><p>Styling, the final layer, and the moment you walk in.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== TESTIMONIALS & PRESS ====================== -->
+<section class="section" id="testimonials">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Kind words</span>
+        <h2 class="section-title">Clients &amp; press</h2>
+      </div>
+    </div>
+
+    <!-- EDIT: testimonials -->
+    <div class="quotes">
+      <div class="quote reveal"><blockquote>"Studio Lumen understood our home better than we did. Every room finally feels like us — calm, warm, effortless."</blockquote><div class="by">Marieke &amp; Tom — Canal House</div></div>
+      <div class="quote reveal"><blockquote>"The process was completely painless. We handed over the keys and came back to a home we never wanted to leave."</blockquote><div class="by">Sophie de Vries — Park Apartment</div></div>
+      <div class="quote reveal"><blockquote>"An exceptional eye for light and proportion. Worth every cent, and then some."</blockquote><div class="by">James Holloway — Coastal Villa</div></div>
+    </div>
+
+    <!-- EDIT: replace with real publication names/logos -->
+    <div class="press reveal" aria-label="As featured in">
+      <span>AD</span><span>Elle Decor</span><span>Vogue Living</span><span>Dezeen</span><span>Het Parool</span>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== CONTACT ====================== -->
+<section class="section contact" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="reveal">
+        <span class="eyebrow">Start a project</span>
+        <h2 class="section-title" style="margin-bottom:1.8rem;">Let's begin</h2>
+        <p style="color:var(--stone);font-style:italic;margin-bottom:2.2rem;">Tell us a little about your home and what you'd like it to become. We reply to every enquiry within two working days.</p>
+
+        <div class="form-success" id="formSuccess" role="status">Thank you — your enquiry has been received. We'll be in touch shortly.</div>
+
+        <!-- NOTE: front-end only. Wire this to Formspree / Formitable:
+             set the form's action + method, or POST in the submit handler. -->
+        <form id="inquiryForm" novalidate>
+          <div class="honeypot" aria-hidden="true">
+            <label for="company">Company</label>
+            <input type="text" id="company" name="company" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="project">Project type</label>
+            <select id="project" name="project" required>
+              <option value="" selected disabled>Please select…</option>
+              <option>New home / full renovation</option>
+              <option>Single room</option>
+              <option>Styling &amp; furnishing</option>
+              <option>E-design</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="message">About your project</label>
+            <textarea id="message" name="message" required></textarea>
+          </div>
+          <button type="submit" class="btn">Send enquiry <span class="arr" aria-hidden="true">&rarr;</span></button>
+        </form>
+      </div>
+
+      <div class="reveal">
+        <!-- EDIT: studio contact details -->
+        <dl class="contact-info">
+          <dt>Studio</dt>
+          <dd>Keizersgracht 123<br>1015 CW Amsterdam</dd>
+          <dt>Email</dt>
+          <dd><a href="mailto:studio@studiolumen.nl">studio@studiolumen.nl</a></dd>
+          <dt>Telephone</dt>
+          <dd><a href="tel:+31201234567">+31 20 123 4567</a></dd>
+          <dt>Hours</dt>
+          <dd>Mon – Fri, 9:00 – 17:00<br>By appointment</dd>
+        </dl>
+        <div class="socials">
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://www.pinterest.com/" target="_blank" rel="noopener noreferrer">Pinterest</a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ====================== FOOTER ====================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="f-word">Studio Lumen</div>
+        <p class="f-tag">Calm, light-filled homes. Interior design from Amsterdam, for clients near and far.</p>
+      </div>
+      <div>
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#studio">Studio</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Connect</h5>
+        <ul>
+          <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href="https://www.pinterest.com/" target="_blank" rel="noopener noreferrer">Pinterest</a></li>
+          <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="mailto:studio@studiolumen.nl">studio@studiolumen.nl</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> Studio Lumen. All rights reserved.</span>
+      <span>Interior Design · Amsterdam</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* =====================================================
+   i18n SCAFFOLD  (English live; groundwork for EN ⇄ NL)
+   To enable Dutch later: add a `nl` block mirroring `en`,
+   then call setLang('nl') from a toggle button.
+   ===================================================== */
+var I18N = {
+  en: {
+    'brand':'Studio Lumen',
+    'nav.work':'Work','nav.studio':'Studio','nav.services':'Services','nav.contact':'Contact','nav.cta':'Start a project',
+    'hero.eyebrow':'Interior Design · Amsterdam',
+    'hero.lead':'Studio Lumen creates calm, light-filled homes — full-service interior design, from the first sketch to the final styling.',
+    'hero.cta2':'View our work'
+  }
+  /* EDIT: add `, nl: { ...same keys... }` to enable the language toggle. */
+};
+function setLang(lang){
+  var dict = I18N[lang]; if(!dict) return;
+  document.documentElement.setAttribute('lang', lang);
+  document.documentElement.setAttribute('data-lang', lang);
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    var k = el.getAttribute('data-i18n');
+    if(dict[k] != null) el.textContent = dict[k];
+  });
+}
+setLang('en');
+
+/* ===================== Footer year ===================== */
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* ===================== Image fallback ===================== */
+function imgFail(img){
+  var fig = img.closest('.media') || img.closest('.hero-media');
+  if(fig){ fig.classList.add('failed'); }
+  img.style.display='none';
+}
+
+/* ===================== Nav scroll state ===================== */
+var nav = document.getElementById('nav');
+function onScroll(){ nav.classList.toggle('scrolled', window.scrollY > 40); }
+onScroll();
+window.addEventListener('scroll', onScroll, {passive:true});
+
+/* ===================== Mobile drawer ===================== */
+var drawer = document.getElementById('drawer');
+var toggle = document.getElementById('navToggle');
+var closeBtn = document.getElementById('drawerClose');
+var lastFocus = null;
+function openDrawer(){
+  lastFocus = document.activeElement;
+  drawer.classList.add('open');
+  drawer.setAttribute('aria-hidden','false');
+  toggle.setAttribute('aria-expanded','true');
+  document.body.style.overflow='hidden';
+  var first = drawer.querySelector('a'); if(first) first.focus();
+}
+function closeDrawer(){
+  drawer.classList.remove('open');
+  drawer.setAttribute('aria-hidden','true');
+  toggle.setAttribute('aria-expanded','false');
+  document.body.style.overflow='';
+  if(lastFocus) lastFocus.focus();
+}
+toggle.addEventListener('click', openDrawer);
+closeBtn.addEventListener('click', closeDrawer);
+drawer.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', closeDrawer); });
+document.addEventListener('keydown', function(e){ if(e.key==='Escape' && drawer.classList.contains('open')) closeDrawer(); });
+
+/* ===================== Scroll reveal ===================== */
+var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var reveals = document.querySelectorAll('.reveal');
+if(reduce || !('IntersectionObserver' in window)){
+  reveals.forEach(function(el){ el.classList.add('in'); });
+} else {
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, {threshold:0.12, rootMargin:'0px 0px -8% 0px'});
+  reveals.forEach(function(el){ io.observe(el); });
+}
+
+/* ===================== Contact form (front-end) ===================== */
+var form = document.getElementById('inquiryForm');
+var success = document.getElementById('formSuccess');
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+  if(form.company.value){ return; } /* honeypot tripped — silently ignore */
+  if(!form.checkValidity()){ form.reportValidity(); return; }
+  /* NOTE: POST to your form provider here. */
+  success.classList.add('show');
+  form.reset();
+  success.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'center'});
+});
+</script>
+</body>
+</html>
